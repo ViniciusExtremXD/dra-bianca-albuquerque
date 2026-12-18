@@ -54,8 +54,8 @@ export function Story() {
             ))}
             <StoryItem
               when="Hoje"
-              title="Consultório e maternidades"
-              text="Atendo no meu consultório particular, no Spazio Vita, e nas maternidades Mãe Luzia, Bem Nascer e no Hospital São Camilo."
+              title="Meu consultório"
+              text="Atendo no meu consultório particular, no Spazio Vita."
               last
             />
           </ol>
@@ -77,12 +77,12 @@ export function Story() {
           </div>
           <div className="lg:col-span-5">
             <p className="font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.06] tracking-tight text-rose-500">
-              <SplitWords text="Gravidez ou prevenção?" className="block" />
-              <SplitWords text="*Te ajudo a decidir.*" delay={0.15} className="block" accentClassName="italic text-rose-400" />
+              <SplitWords text="Dúvidas sobre a menopausa?" className="block" />
+              <SplitWords text="*Te ajudo a entender.*" delay={0.15} className="block" accentClassName="italic text-rose-400" />
             </p>
             <Reveal delay={0.2}>
               <p className="mt-6 max-w-md text-pretty text-[18px] leading-relaxed text-ink-soft">
-                Engravidar agora, mais para frente ou não engravidar: a gente conversa sobre os seus planos e escolhe junto o melhor caminho.
+                Transição menopausal, hormônios, longevidade: a gente conversa sobre o seu momento e escolhe junto o melhor caminho.
               </p>
             </Reveal>
           </div>

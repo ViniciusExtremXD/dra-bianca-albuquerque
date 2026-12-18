@@ -58,7 +58,7 @@ Medido no headless (26/11/2026): 61 fps parado e rolando, em 390 e 1440 px.
 ## SEO
 
 - Título, descrição e Open Graph em português; `og-image.jpg` (1200×630) com a foto do ensaio, o selo, o nome e o CRM/RQE.
-- JSON-LD `Physician` (especialidades `Gynecologic` e `Obstetric`, endereço do Spazio Vita, horário, CRM/RQE como `identifier`, maternidades em `hospitalAffiliation`, Instagram) + `FAQPage` + `WebSite`.
+- JSON-LD `Physician` (especialidades `Gynecologic` e `Obstetric`, endereço do Spazio Vita, horário, CRM/RQE como `identifier`, atendimentos em `availableService`, Instagram) + `FAQPage` + `WebSite`.
 - `VITE_SITE_URL` (`.env` e `build:gh`) define canonical, `og:url`, `og:image` e o JSON-LD.
 
 ## Go-live (quando houver domínio)

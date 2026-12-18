@@ -23,7 +23,7 @@ export function Contact() {
             </h2>
             <Reveal delay={0.1}>
               <p className="mt-7 max-w-md text-pretty text-[18px] leading-relaxed text-cream lg:text-[19px]">
-                Quer planejar sua gestação ou cuidar da sua saúde íntima? Agende sua consulta e <em className="font-display text-[1.1em] text-cream">venha conversar comigo!</em>
+                Quer entender a menopausa ou cuidar da sua saúde íntima? Agende sua consulta e <em className="font-display text-[1.1em] text-cream">venha conversar comigo!</em>
               </p>
             </Reveal>
 

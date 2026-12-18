@@ -138,7 +138,7 @@ export const NAV_LINKS = [
 /* ───────────────────────── Sobre mim e missão (textos dela, rascunhos do Canva) ───────────────────────── */
 
 export const ABOUT =
-  "Sou Dra. Bianca, médica ginecologista e obstetra formada pela Universidade Federal do Amapá (UNIFAP). Além do meu consultório particular, tenho a honra de trabalhar nas maternidades Mãe Luzia, Bem Nascer e no Hospital São Camilo.";
+  "Sou Dra. Bianca, médica ginecologista e obstetra formada pela Universidade Federal do Amapá (UNIFAP). Atendo no meu consultório particular, no Spazio Vita, em Macapá.";
 
 /* Legenda do Instagram, como citação */
 export const PASSION =
@@ -186,18 +186,24 @@ export const STORY: { when: string; title: string; text: string }[] = [
   },
 ];
 
-/* ───────────────────────── Atendimentos (lista e nomes dela; descrições do carrossel) ───────────────────────── */
+/* ───────────────────────── Atendimentos ───────────────────────── */
+/* Os 8 primeiros foram enviados pela Twogo em 18/12/2026 (foco em menopausa e longevidade), só com os nomes:
+ * sem `text`, o item aparece como linha simples; com `text` aprovado pela Dra. Bianca, vira item que abre.
+ * Os 4 últimos já estavam no site (nomes dela; descrições do carrossel). */
 
 export type ServiceMedia = "ultrassom" | "cirurgia";
 
-export const SERVICES: { id: string; name: string; short: string; text: string[]; note?: string; media?: ServiceMedia }[] = [
-  {
-    id: "obstetrico",
-    name: "Acompanhamento obstétrico",
-    short: "pré-natal",
-    text: ["Acompanhamento completo da gestante, monitorando a saúde da mãe e do bebê em todas as fases da gravidez."],
-    media: "ultrassom",
-  },
+export type Service = { id: string; name: string; short?: string; text?: string[]; note?: string; media?: ServiceMedia };
+
+export const SERVICES: Service[] = [
+  { id: "transicao-menopausal", name: "Consulta de transição menopausal" },
+  { id: "avaliacao-hormonal", name: "Avaliação hormonal completa" },
+  { id: "reposicao-hormonal", name: "Reposição hormonal (THM)" },
+  { id: "checkup-longevidade", name: "Check-up de longevidade" },
+  { id: "resistencia-insulinica", name: "Tratamento de resistência insulínica" },
+  { id: "emagrecimento", name: "Emagrecimento e saúde metabólica" },
+  { id: "saude-intima", name: "Saúde íntima e sexual na menopausa" },
+  { id: "sarcopenia", name: "Prevenção de sarcopenia e perda muscular" },
   {
     id: "ginecologico",
     name: "Acompanhamento ginecológico",
@@ -230,17 +236,9 @@ export const SERVICES: { id: string; name: string; short: string; text: string[]
   },
 ];
 
-/* ───────────────────────── Onde atendo ───────────────────────── */
-
-export const MATERNITIES = ["Maternidade Mãe Luzia", "Bem Nascer", "Hospital São Camilo"];
-
 /* ───────────────────────── Dúvidas (só o que sai dos fatos confirmados; sem preço, sem convênio, sem promessa) ───────────────────────── */
 
 export const FAQ = [
-  {
-    q: "Gravidez ou prevenção: como saber o que é melhor para mim?",
-    a: "É para isso que serve a consulta. A gente conversa sobre os seus planos (engravidar agora, mais para frente ou não engravidar) e, juntas, decidimos o caminho: pré-natal, planejamento da gestação ou um método contraceptivo, como o DIU ou o Implanon.",
-  },
   {
     q: "O que é a laparoscopia?",
     a: "É a cirurgia feita por vídeo: em vez de um corte grande, são feitos cortes pequenos, por onde passam uma câmera e os instrumentos. Em geral, causa menos dor e a recuperação é mais rápida. Pode ser indicada para endometriose, miomas, cistos e até gravidez ectópica (quando a gestação se forma fora do útero). Se a cirurgia é indicada para você, e de que tipo, é algo que avaliamos na consulta.",
@@ -255,7 +253,7 @@ export const FAQ = [
   },
   {
     q: "Onde a Dra. Bianca atende?",
-    a: `As consultas são presenciais, no ${DOCTOR.clinic}: ${DOCTOR.address.oneLine}. Também atuo nas maternidades Mãe Luzia, Bem Nascer e no Hospital São Camilo.`,
+    a: `As consultas são presenciais, no ${DOCTOR.clinic}: ${DOCTOR.address.oneLine}.`,
   },
   {
     q: "Como faço para agendar?",

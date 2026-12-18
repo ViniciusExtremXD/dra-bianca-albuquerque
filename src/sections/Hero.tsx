@@ -2,12 +2,12 @@ import { useRef } from "react";
 import { motion, useTransform } from "framer-motion";
 import { useElementProgress } from "../lib/scroll-progress";
 import { useCalm } from "../lib/motion-pref";
-import { DOCTOR, shoot } from "../data/site";
+import { DOCTOR, SERVICES, shoot } from "../data/site";
 import { EASE_IN_OUT, EASE_SOFT, Heart, SplitWords, VelocityMarquee } from "../components/motion";
 import { PrimaryCta, TextLink } from "../components/cta";
 import { Seal } from "../components/brand";
 
-const MARQUEE = ["Acompanhamento obstétrico", "Acompanhamento ginecológico", "Laparoscopia", "Inserção de DIU", "Inserção de Implanon", "Saúde da mulher"];
+const MARQUEE = [...SERVICES.map((s) => s.name), "Saúde da mulher"];
 const HERO = shoot("blazer-branco-sorriso");
 
 export function Hero({ ready }: { ready: boolean }) {

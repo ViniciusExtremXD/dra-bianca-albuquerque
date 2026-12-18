@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
 import { NavigationArrow } from "@phosphor-icons/react";
-import { DOCTOR, MATERNITIES, assetUrl, shoot } from "../data/site";
-import { ClipReveal, CurveTop, EASE_SOFT, Kicker, ParallaxImage, Reveal, SplitWords } from "../components/motion";
+import { DOCTOR, assetUrl, shoot } from "../data/site";
+import { ClipReveal, CurveTop, Kicker, ParallaxImage, Reveal, SplitWords } from "../components/motion";
 import { MapsLink } from "../components/cta";
 import { Seal } from "../components/brand";
 
@@ -72,24 +71,6 @@ export function Places() {
               <NavigationArrow weight="fill" className="h-4 w-4" /> Como chegar
             </MapsLink>
           </Reveal>
-
-          <p className="caps mt-12 text-rose-600">Também atuo nas maternidades</p>
-          <ul className="mt-4 border-t border-rose-600/25">
-            {MATERNITIES.map((m, i) => (
-              <motion.li
-                key={m}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-                transition={{ duration: 1.1, ease: EASE_SOFT, delay: i * 0.1 }}
-                className="group border-b border-rose-600/25"
-              >
-                <span className="font-display block py-4 text-[1.6rem] leading-tight text-ink transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:text-[2rem]">
-                  {m}
-                </span>
-              </motion.li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

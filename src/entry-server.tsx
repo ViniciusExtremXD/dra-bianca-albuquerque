@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
 import App from "./App";
-import { DOCTOR, FAQ, MATERNITIES } from "./data/site";
+import { DOCTOR, FAQ, SERVICES } from "./data/site";
 
 /* Só no build: scripts/prerender.mjs injeta este HTML e o JSON-LD em dist/index.html. */
 
@@ -23,7 +23,7 @@ export function structuredData() {
     name: DOCTOR.name,
     alternateName: DOCTOR.fullName,
     description:
-      "Ginecologista e obstetra em Macapá/AP, formada pela UNIFAP. Acompanhamento obstétrico (pré-natal) e ginecológico, laparoscopia, inserção de DIU e de Implanon. Atendimento presencial no Spazio Vita.",
+      "Ginecologista e obstetra em Macapá/AP, formada pela UNIFAP. Consulta de transição menopausal, reposição hormonal (THM), check-up de longevidade, acompanhamento ginecológico, laparoscopia, inserção de DIU e de Implanon. Atendimento presencial no Spazio Vita.",
     url: SITE,
     image: `${SITE}images/ensaio/blazer-branco-sorriso-1200.webp`,
     logo: `${SITE}images/selo-bianca.webp`,
@@ -45,15 +45,7 @@ export function structuredData() {
     /* Horário do rascunho do Canva (a confirmar, ver README) */
     openingHoursSpecification: DOCTOR.openingHours.map((h) => ({ "@type": "OpeningHoursSpecification", ...h })),
     areaServed: { "@type": "City", name: "Macapá" },
-    availableService: [
-      { "@type": "MedicalProcedure", name: "Acompanhamento obstétrico (pré-natal)" },
-      { "@type": "MedicalProcedure", name: "Acompanhamento ginecológico" },
-      { "@type": "MedicalProcedure", name: "Laparoscopia" },
-      { "@type": "MedicalProcedure", name: "Cirurgia ginecológica" },
-      { "@type": "MedicalProcedure", name: "Inserção de DIU" },
-      { "@type": "MedicalProcedure", name: "Inserção de Implanon" },
-    ],
-    hospitalAffiliation: MATERNITIES.map((name) => ({ "@type": "Hospital", name, address: { "@type": "PostalAddress", addressLocality: "Macapá", addressRegion: "AP", addressCountry: "BR" } })),
+    availableService: [...SERVICES.map((s) => s.name), "Cirurgia ginecológica"].map((name) => ({ "@type": "MedicalProcedure", name })),
     contactPoint: [{ "@type": "ContactPoint", telephone: "+55-96-98114-4205", contactType: "reservations", availableLanguage: "Portuguese" }],
     sameAs: [DOCTOR.instagramUrl],
   };

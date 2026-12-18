@@ -6,10 +6,11 @@ import { ClipReveal, CurveTop, EASE_SOFT, Kicker, ParallaxImage, Reveal, SplitWo
 import { PrimaryCta } from "../components/cta";
 
 const PHOTO = shoot("anotando-tablet");
+const NAME = "font-display block text-[1.75rem] leading-tight text-cream transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 sm:text-[2.35rem]";
 
 /*
  * "Como posso te ajudar na sua jornada" (rascunho do Canva): bloco rosa #B37D7B, títulos creme grandes,
- * lista que abre. Regra de contraste: creme sobre #B37D7B só em texto GRANDE; texto pequeno vai em ink-deep
+ * lista de atendimentos (só abre o item que tem `text`). Regra de contraste: creme sobre #B37D7B só em texto GRANDE; texto pequeno vai em ink-deep
  * (4,7:1) ou dentro do painel ameixa (5,5:1).
  * Botões: mesma mensagem e mesmo `location` ("atendimentos"); nenhum nome de procedimento sai na medição.
  */
@@ -44,7 +45,7 @@ export function Services() {
           </h2>
           <Reveal delay={0.1}>
             <p className="mt-7 max-w-[34rem] text-pretty text-[18px] leading-relaxed text-ink-deep lg:text-[19px]">
-              Do pré-natal à prevenção, da escolha do método contraceptivo à cirurgia. Toque em cada atendimento para saber mais.
+              Da menopausa à longevidade, da escolha do método contraceptivo à cirurgia. Toque nos atendimentos com + para saber mais.
             </p>
           </Reveal>
 
@@ -52,6 +53,14 @@ export function Services() {
             {SERVICES.map((s, i) => {
               const on = open === i;
               const id = `servico-${s.id}`;
+              if (!s.text) {
+                return (
+                  <Reveal as="li" key={s.id} delay={i * 0.05} className="group border-b border-cream/40 py-5 sm:py-6">
+                    <h3 className={NAME}>{s.name}</h3>
+                    {s.short && <p className="caps mt-2 text-ink-deep">{s.short}</p>}
+                  </Reveal>
+                );
+              }
               return (
                 <Reveal as="li" key={s.id} delay={i * 0.05} className="border-b border-cream/40">
                   <h3>
@@ -64,10 +73,8 @@ export function Services() {
                       className="group flex w-full items-center gap-5 py-6 text-left sm:py-7"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="font-display block text-[1.75rem] leading-tight text-cream transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 sm:text-[2.35rem]">
-                          {s.name}
-                        </span>
-                        <span className="caps mt-2 block text-ink-deep">{s.short}</span>
+                        <span className={NAME}>{s.name}</span>
+                        {s.short && <span className="caps mt-2 block text-ink-deep">{s.short}</span>}
                       </span>
                       <span
                         className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border transition-[transform,background-color,color,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -113,7 +120,7 @@ export function Services() {
             <PrimaryCta location="atendimentos" tone="cream">
               Agendar consulta
             </PrimaryCta>
-            <p className="font-display text-[1.65rem] italic leading-snug text-cream">Gravidez ou prevenção? Te ajudo a decidir.</p>
+            <p className="font-display text-[1.65rem] italic leading-snug text-cream">Dúvidas sobre a menopausa? Te ajudo a entender.</p>
           </Reveal>
         </div>
       </div>
